@@ -1,1077 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-GB">
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-131309661-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-131309661-1');
-    </script>
-
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title>Ronan Murphy</title>
-
-    <!-- Bootstrap Core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Theme CSS -->
-    <link href="css/freelancer.min.css" rel="stylesheet">
-
-    <!-- Local CSS -->
-    <link href="css/bootstrap_overrides.css" rel="stylesheet">
-
-    <!-- Custom Fonts -->
-    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronan Murphy, software engineer in London</title>
+<meta name="description" content="Ronan Murphy is a software engineer in London, currently at Fanatics. Experience and contact details.">
+<meta property="og:title" content="Ronan Murphy">
+<meta property="og:description" content="Software engineer in London, currently at Fanatics.">
+<meta property="og:url" content="https://mur-phy.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7a3e45">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/shadow.js" defer></script>
 </head>
+<body>
 
-<body id="page-top" class="index">
+<header class="hero">
+  <div class="stage">
+    <p class="mark" aria-hidden="true">mur-phy</p>
+    <canvas tabindex="0" role="img" aria-label="The word mur-phy lit by a firefly, with a small character who can walk on the shadows. Optional game: arrow keys walk and jump, Shift with arrow keys moves the light, Enter makes the shadows solid, Escape stops."></canvas>
+    <div class="light" hidden></div>
+  </div>
+  <ul class="keys">
+    <li data-did="light"><svg viewBox="0 0 18 26" aria-hidden="true"><rect x="1" y="1" width="16" height="24" rx="8"/><path d="M9 6v4"/></svg>Move the light</li>
+    <li data-did="solid"><svg viewBox="0 0 18 26" aria-hidden="true"><path class="fill" d="M9 1a8 8 0 0 0-8 8v2h8z"/><rect x="1" y="1" width="16" height="24" rx="8"/><path d="M1 11h16M9 1v10"/></svg>Hold for solid shadows</li>
+    <li data-did="walk"><kbd>A</kbd><kbd>D</kbd>Walk</li>
+    <li data-did="jump"><kbd>W</kbd>Jump</li>
+  </ul>
+  <div class="touch">
+    <button type="button" id="play">Play</button>
+    <p>Drag the light, then let go to make its shadows solid.</p>
+  </div>
+  <p class="sr" role="status"></p>
+</header>
 
-    <!-- Navigation -->
-    <nav id="mainNav" class="navbar navbar-default navbar-fixed-top navbar-custom">
-        <div class="container">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span> Menu <i class="fa fa-bars"></i>
-                </button>
-                <a class="navbar-brand" href="#page-top">Ronan Murphy</a>
-            </div>
+<div class="pad" aria-hidden="true">
+  <button type="button" data-k="left" tabindex="-1">←</button>
+  <button type="button" data-k="right" tabindex="-1">→</button>
+  <button type="button" data-k="jump" tabindex="-1">Jump</button>
+</div>
 
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="hidden">
-                        <a href="#page-top"></a>
-                    </li>
-                    <li class="page-scroll">
-                        <a href="#portfolio">Projects</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container-fluid -->
-    </nav>
-
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <img class="img-responsive" src="img/profile.png" alt="">
-                    <div class="intro-text">
-                        <span class="name">Ronan Murphy</span>
-                        <hr class="star-light">
-                        <span class="skills">Software Engineer - London - Globality</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Portfolio Grid Section -->
-    <section id="portfolio">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <h2>Projects</h2>
-                    <hr class="star-primary">
-                </div>
-            </div>
-            <div class="row">
-                <!-- Stat of project queue -->
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal10" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/kettlr/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal11" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/trains/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal12" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/shopping-list/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal13" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/holidays/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal1" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/all-the-way-down/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal4" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/perspective/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal2" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/league-helper/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal6" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/shadow/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal9" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/tim-tam/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal7" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/shadow-madness/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal8" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/skin-algo/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal5" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/sensitive-willum/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <div class="col-sm-4 portfolio-item">
-                    <a href="#portfolioModal3" class="portfolio-link" data-toggle="modal">
-                        <div class="caption">
-                            <div class="caption-content">
-                                <i class="fa fa-search-plus fa-3x"></i>
-                            </div>
-                        </div>
-                        <img src="img/portfolio/perceptual-image-hash/preview.png" class="img-responsive" alt="">
-                    </a>
-                </div>
-                <!-- End of project queue -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="text-center">
-        <div class="footer-above">
-            <div class="container">
-                <div class="row">
-                    <div class="footer-col col-md-4">
-                    </div>
-                    <div class="footer-col col-md-4">
-                        <ul class="list-inline">
-                            <li>
-                                <a href="mailto:ronan_murfy@hotmail.com" class="btn-social btn-outline"><i class="fa fa-fw fa-envelope-o"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://github.com/Resinderate" class="btn-social btn-outline"><i class="fa fa-fw fa-github"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.linkedin.com/in/ronan-murphy-53898871/" class="btn-social btn-outline"><i class="fa fa-fw fa-linkedin"></i></a>
-                            </li>
-                            <li>
-                                <a href="https://www.youtube.com/channel/UC1siq9tkAdlT1ffkQPvQRVw" class="btn-social btn-outline"><i class="fa fa-fw fa-youtube-play"></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-below">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        Copyright &copy; Ronan Murphy 2016
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button (Only visible on small and extra-small screen sizes) -->
-    <div class="scroll-top page-scroll hidden-sm hidden-xs hidden-lg hidden-md">
-        <a class="btn btn-primary" href="#page-top">
-            <i class="fa fa-chevron-up"></i>
-        </a>
+<main>
+  <section class="band intro">
+    <div>
+      <h1>Ronan Murphy</h1>
+      <p class="links">
+        <a href="mailto:ronan_murfy@hotmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/ronan-m/">LinkedIn</a>
+        <a href="https://github.com/Resinderate">GitHub</a>
+      </p>
     </div>
-
-    <!-- Portfolio Modals -->
-    <!-- All the Way Down -->
-    <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>All the Way Down</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarousel" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarousel" data-slide-to="1"></li>
-                                <li data-target="#myCarousel" data-slide-to="2"></li>
-                                <li data-target="#myCarousel" data-slide-to="3"></li>
-                                <li data-target="#myCarousel" data-slide-to="4"></li>
-                                <li data-target="#myCarousel" data-slide-to="5"></li>
-                                <li data-target="#myCarousel" data-slide-to="6"></li>
-                                <li data-target="#myCarousel" data-slide-to="7"></li>
-                                <li data-target="#myCarousel" data-slide-to="8"></li>
-                                <li data-target="#myCarousel" data-slide-to="9"></li>
-                              </ol>
-
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/all-the-way-down/1.jpg">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/2.jpg">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/3.jpg">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/customoverview.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/box_art.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/image006.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/image009.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/image018.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/image015.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/all-the-way-down/image022.jpg" alt="Flower">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>All the Way Down</b> is a downhill mountain biking game where the player must visit iconic tracks from around the world and race to the bottom to achieve the fastest times. Customize your bike, choose your path wisely, and post your best time to a global leaderboard. Wear an ANT+ heart rate monitor to track your heart rate with each run.</p>
-                            <p>
-                            <a href="https://www.youtube.com/watch?v=_O8CG3HNdqQ">Alpha Playthrough Video</a>
-                            </br>
-                            <a href="https://www.youtube.com/watch?v=6j0xR_z6YA4">Beta Promotional Trailer</a>
-                            </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>Unreal Engine 4, C++, ANT+</strong>
-                                </li>
-                                <li>Date:
-                                    <strong>May 2016
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="entry">
+      <p class="head"><b>mur-phy</b> <span class="ipa">/ˈmɜːfi/</span> <i>noun</i></p>
+      <ol>
+        <li class="main">A software engineer in London, currently at Fanatics.</li>
+        <li><b>Murphy’s law</b> Anything that can go wrong will go wrong.</li>
+      </ol>
+      <p class="origin"><i>Origin</i> Irish <i lang="ga">Ó Murchadha</i>, “descendant of the sea warrior”</p>
     </div>
-    <!-- League Helper -->
-    <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>League Helper</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarouse2" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarouse2" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarouse2" data-slide-to="1"></li>
-                              </ol>
+  </section>
 
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/league-helper/1.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/league-helper/2.jpg" alt="Chania">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarouse2" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarouse2" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>LeagueHelper</b> is a program created to be used in tandem with the game League of Legends. The goal is to alert a user when they are being snuck up on (or 'ganked') by an enemy player from a hard to see location. It samples the pixels of the screen, more specifically the area of the mini-map in game, and based on the shifting color content over time can guess when the player is being ganked. It then plays a sound to alert the player!</p>
-                            <p>
-                                <a href="https://www.youtube.com/watch?v=7DOJLkxq0oQ">Explanation Video</a>
-                            </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C#, WinForms
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/LeagueHelper">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>April 2014
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="band" id="experience">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li class="now">
+        <p class="when">2024 to now</p>
+        <div><h3>Fanatics</h3><p class="what">Senior Staff Software Engineer</p></div>
+        <div>
+          <p>Fanatics Live, where sellers open packs of trading cards on stream and collectors buy in as it happens.</p>
+          <p class="stack">Elixir, PostgreSQL</p>
         </div>
-    </div>
-    <!-- Image Hashing -->
-    <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Perceptual Image Hashing</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/perceptual-image-hash/1.png" class="img-responsive img-centered" alt="">
-                            <p class="workaround-padding">Designed some code to achieve perceptual image hashing, which is based on the appearance of the image. The hash is created to be comparable so that the similarity between images can be computed. Is resistant to visual attacks on the image such as cropping, resizing, hue-shifting, brightness adjustment etc.</p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C++
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/ImageHash">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>May 2013
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </li>
+      <li>
+        <p class="when">2020 to 2024</p>
+        <div><h3>Globality</h3><p class="what">Tech Lead, Staff Software Engineer</p></div>
+        <div>
+          <p>Helps large companies buy services, from finding suppliers to agreeing a price, with AI doing much of the legwork.</p>
+          <p class="stack">Python, PostgreSQL, LLMs</p>
         </div>
-    </div>
-    <!-- Perspective -->
-    <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Perspective</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarouse3" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarouse3" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarouse3" data-slide-to="1"></li>
-                                <li data-target="#myCarouse3" data-slide-to="2"></li>
-                                <li data-target="#myCarouse3" data-slide-to="3"></li>
-                              </ol>
-
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/perspective/1.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/perspective/2.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/perspective/3.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/perspective/Logo.jpg" alt="Flower">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarouse3" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarouse3" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>Perspective</b> is a 3D puzzle game where the player must make use of forced perspective to navigate the maze. They must alter reality to facilitate their escape!</p>
-                            <p>
-                                <a href="https://www.youtube.com/watch?v=VqhnObIdJKw">Gameplay Video</a>
-                            </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C#, XNA
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>May 2014
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </li>
+      <li>
+        <p class="when">2019 to 2020</p>
+        <div><h3>Direct Line Group</h3><p class="what">Software Engineer</p></div>
+        <div>
+          <p>The UK insurer behind Direct Line, Churchill and Green Flag. I worked on Green Flag, its breakdown cover.</p>
+          <p class="stack">Python, DynamoDB, Elasticsearch, Redis, Docker, AWS</p>
         </div>
-    </div>
-    <!-- Sensitive Willum -->
-    <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Sensitive Willum</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarouse4" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarouse4" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarouse4" data-slide-to="1"></li>
-                                <li data-target="#myCarouse4" data-slide-to="2"></li>
-                              </ol>
-
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/sensitive-willum/ss1.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/sensitive-willum/ss2.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/sensitive-willum/ss3.jpg" alt="Flower">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarouse4" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarouse4" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>Sensitive Willum</b> is a 2D platformer where the player must avoid slugs from coming in contact with his sensitive skin. They can jump around and use boosters to navigate the level. A key must be found to exit the doorway at the end of the level.</p>
-                            <p>
-                                <a href="https://www.youtube.com/watch?v=mB5x2GJFYE0">Feature Overview</a>
-                            </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C#, XNA
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/SensitiveWillum">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>January 2014
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </li>
+      <li>
+        <p class="when">2017 to 2019</p>
+        <div><h3>Origin Markets</h3><p class="what">Software Engineer</p></div>
+        <div>
+          <p>A London startup that brought bond issuance online, connecting issuers with dealers.</p>
+          <p class="stack">Python, Django, PostgreSQL, Redis, Docker, AWS</p>
         </div>
-    </div>
-    <!-- SHADOW -->
-    <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>SHADOW</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarouse5" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarouse5" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarouse5" data-slide-to="1"></li>
-                                <li data-target="#myCarouse5" data-slide-to="2"></li>
-                              </ol>
-
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/shadow/1.png" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/shadow/start_screen.png" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/shadow/2.png" alt="Flower">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarouse5" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarouse5" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>Shadow</b> is a multiplayer top-down shooter. The player can only see everything in their line of sight, while everything else is masked in shadow. Players spawn in and can shoot each other until they are out of life. The last person standing wins! Uses a server / client architecture. </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C++, SFML
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/ShadowMultiplayer">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>April 2016
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </li>
+      <li>
+        <p class="when">2016 to 2017</p>
+        <div><h3>Double Negative</h3><p class="what">Software Engineer</p></div>
+        <div>
+          <p>The Oscar-winning visual effects studio now known as DNEG. I worked on its film pipeline tools.</p>
+          <p class="stack">Python</p>
         </div>
-    </div>
-    <!-- Shadow Madness -->
-    <div class="portfolio-modal modal fade" id="portfolioModal7" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Shadow Madness</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarouse6" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarouse6" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarouse6" data-slide-to="1"></li>
-                                <li data-target="#myCarouse6" data-slide-to="2"></li>
-                              </ol>
-
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/shadow-madness/ss1.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/shadow-madness/ss2.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/shadow-madness/ss3.jpg" alt="Flower">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarouse6" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarouse6" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>Shadow Madness</b> is a 2D platformer where the player must escape each level. They can cast shadows from their mouse cursor and then by holding left click, make them become solid. They must walk on these shadows to manoeuvre  over obstacles and dodge danger.</p>
-                            <p>
-                                <a href="http://www.indiedb.com/games/shadowmadness/videos/shadowmadness-playthrough">Gameplay Video</a>
-                            </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C#, XNA
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/ShadowMadness">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>January 2014
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </li>
+      <li>
+        <p class="when">2011 to 2016</p>
+        <div><h3>Dundalk Institute of Technology</h3><p class="what">Bachelor’s degree, Computer Science</p></div>
+        <div>
+          <p>First class honours, and the President’s Prize for Academic Excellence in 2016.</p>
         </div>
-    </div>
-    <!-- Skin Color Genetic Algorithm -->
-    <div class="portfolio-modal modal fade" id="portfolioModal8" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Skin Color Genetic Algorithm</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/skin-algo/1.png" class="img-responsive img-centered" alt="">
-                            <p class="workaround-padding">This is a genetic algorithm designed to learn to identify the color of human skin. Uses neural networks with a population of values. Candidates combined using a roulette wheel selection based on their fitness and occasional  mutations to gradually improve the model. Makes use of data from the UC Irvine Machine Learning Repository.</p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>Lisp
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/HumanSkinColorGeneticAlgo">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>April 2016
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- TimTam -->
-    <div class="portfolio-modal modal fade" id="portfolioModal9" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>TimTam</h2>
-                            <hr class="star-primary">
-                            <!-- Start Carousel -->
-                            <div id="myCarouse7" class="carousel slide" data-ride="carousel">
-                              <!-- Indicators -->
-                              <ol class="carousel-indicators">
-                                <li data-target="#myCarouse7" data-slide-to="0" class="active"></li>
-                                <li data-target="#myCarouse7" data-slide-to="1"></li>
-                                <li data-target="#myCarouse7" data-slide-to="2"></li>
-                                <li data-target="#myCarouse7" data-slide-to="3"></li>
-                              </ol>
+      </li>
+    </ol>
+  </section>
 
-                              <!-- Wrapper for slides -->
-                              <div class="carousel-inner" role="listbox">
-                                <div class="item active">
-                                  <img src="img/portfolio/tim-tam/1.jpg" alt="Chania">
-                                </div>
+</main>
 
-                                <div class="item">
-                                  <img src="img/portfolio/tim-tam/2.jpg" alt="Chania">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/tim-tam/3.jpg" alt="Flower">
-                                </div>
-
-                                <div class="item">
-                                  <img src="img/portfolio/tim-tam/4.jpg" alt="Flower">
-                                </div>
-                              </div>
-
-                              <!-- Left and right controls -->
-                              <a class="left carousel-control" href="#myCarouse7" role="button" data-slide="prev">
-                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="false"></span>
-                                <span class="sr-only">Previous</span>
-                              </a>
-                              <a class="right carousel-control" href="#myCarouse7" role="button" data-slide="next">
-                                <span class="glyphicon glyphicon-chevron-right" aria-hidden="false"></span>
-                                <span class="sr-only">Next</span>
-                              </a>
-                            </div>
-                            <!-- End Carousel -->
-                            <p><b>TimTam</b> is an arcade game where you must burst the right colors and combo your points. Each ball 'belongs' to either red, blue or green. The player can only burst the current color or their combo will be reset. The target color shifts over time until the time runs out.</p>
-                            <p>
-                                <a href="https://www.youtube.com/watch?v=HjBnTSkUvcA">Gameplay Video</a>
-                            </p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>C++, SFML
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/TimTamGame">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>August 2013
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Kettlr -->
-    <div class="portfolio-modal modal fade" id="portfolioModal10" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Kettlr</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/kettlr/1.jpg" class="img-responsive img-centered" alt="">
-                            <p class="workaround-padding"><strong>Kettlr</strong> is a project to add voice activation via google home to my kettle. Uses hardware connected to a Raspberry Pi to push the button on my kettle. A webserver living on the Pi is listening for requests to activate the kettle, coming from the IFTTT app via Dynamic DNS and Port Forwarding to the Pi within my home network. Full write up on <a href="https://github.com/Resinderate/kettlr">Github Readme</a>.</p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>Python
-                                    </strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/kettlr">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>December 2018
-                                    </strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Trains -->
-    <div class="portfolio-modal modal fade" id="portfolioModal11" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Trains</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/trains/1.jpg" class="img-responsive img-centered" alt="">
-                            <p class="workaround-padding"><strong>Trains</strong> is a project aiming to calculate historical performance of train journies to find those which were delayed by certain milestones (15, 30, 60 mins) in order to inform a user of compensation they are entitled to via Delay Repay schemes for late running trains in the UK.</p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>Python</strong>
-                                </li>
-                                <li>Date:
-                                    <strong>February 2019</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Shopping List -->
-    <div class="portfolio-modal modal fade" id="portfolioModal12" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Shopping List</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/shopping-list/1.jpg" class="img-responsive img-centered" alt="">
-                            <p class="workaround-padding"><strong>Shopping List</strong> is a utility to allow items to be added to a Google Keep shopping list, via a google home command of, "Ok Google, we need Milk!", "Ok Google, we need Bread!" etc.</p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>Python</strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/shopping-list">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>January 2019</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Holidays -->
-    <div class="portfolio-modal modal fade" id="portfolioModal13" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-content">
-            <div class="close-modal" data-dismiss="modal">
-                <div class="lr">
-                    <div class="rl">
-                    </div>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-lg-offset-2">
-                        <div class="modal-body">
-                            <h2>Holidays</h2>
-                            <hr class="star-primary">
-                            <img src="img/portfolio/holidays/1.jpg" class="img-responsive img-centered" alt="">
-                            <p class="workaround-padding"><strong>Holidays</strong> is a utility built to figure out how much holidays each person in my company has taken for the current and previous years. Interacts with google calendar apis to find days peoeple have scheduled to be off, and cleans against days like UK bank holidays and weekends.</p>
-                            <ul class="list-unstyled item-details">
-                                <li>Technologies:
-                                    <strong>Python</strong>
-                                </li>
-                                <li>Source Code:
-                                    <strong><a href="https://github.com/Resinderate/holidays">Github Repo</a>
-                                    </strong>
-                                </li>
-                                <li>Date:
-                                    <strong>March 2019</strong>
-                                </li>
-                            </ul>
-                            <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- jQuery -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-
-    <!-- Contact Form JavaScript -->
-    <script src="js/jqBootstrapValidation.js"></script>
-    <script src="js/contact_me.js"></script>
-
-    <!-- Theme JavaScript -->
-    <script src="js/freelancer.min.js"></script>
-
+<footer class="band wine">
+  <p class="links">
+    <a href="mailto:ronan_murfy@hotmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/ronan-m/">LinkedIn</a>
+    <a href="https://github.com/Resinderate">GitHub</a>
+  </p>
+  <p class="small">Shadows borrowed from <a href="https://github.com/Resinderate/ShadowMadness">Shadow Madness</a>, a 2014 game with Aaron Conroy.</p>
+</footer>
 </body>
-
 </html>
